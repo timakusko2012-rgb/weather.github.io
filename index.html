@@ -327,6 +327,47 @@ input.rg::-moz-range-track{background:transparent}
 .rs2:hover{background:var(--c);color:var(--os)}
 .dd div:hover{background:none;color:inherit}
 }
+.rmw{display:flex;flex-direction:column;gap:10px;position:relative;margin-top:12px}
+.rmap{height:340px;border-radius:20px;overflow:hidden;background:var(--c);z-index:0}
+.rmw.full{position:fixed;inset:0;z-index:60;margin:0;gap:0;background:var(--b)}
+.rmw.full .rmap{flex:1;height:auto;border-radius:0}
+.rmw.full .rctl{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--l)}
+.rfs{position:absolute;top:10px;right:10px;z-index:500;width:44px;height:44px;border:0;border-radius:14px;background:var(--b);color:var(--os);cursor:pointer;display:grid;place-items:center;transition:transform .2s var(--e)}
+.rfs:active{transform:scale(.94)}
+.rmw.full .rfs{top:calc(10px + env(safe-area-inset-top,0px))}
+.rmsg{position:absolute;left:12px;top:12px;z-index:500;pointer-events:none;color:var(--os);background:var(--b);border-radius:12px;padding:8px 12px;font-size:.85rem;max-width:calc(100% - 84px)}
+.rmw.full .rmsg{top:calc(12px + env(safe-area-inset-top,0px));left:64px}
+.rmsg:empty{display:none}
+.rctl{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px}
+.rpl{width:48px;height:48px;border:0;border-radius:50%;background:var(--pc);color:var(--opc);cursor:pointer;display:grid;place-items:center;transition:transform .2s var(--e)}
+.rpl:active{transform:scale(.94)}
+#rtm{font-size:.85rem;color:var(--ov);white-space:nowrap}
+#rsl{--a:var(--ol);--b:var(--p)}
+.rmap.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.7)}
+.card:has(.rmw.full){transform:none!important;animation:none!important}
+.rmap.leaflet-container{font:inherit}
+.rmap .leaflet-control-attribution{font-size:10px}
+.ebar{flex-direction:column;align-items:stretch;gap:6px;padding:4px 12px 12px;transform:translate(calc(-50% + var(--ex,0px)),calc(160% + var(--ey,0px)))}
+.editing .ebar{transform:translate(calc(-50% + var(--ex,0px)),var(--ey,0px))}
+.ebar.mv{transition:none}
+.ebar .mi{font-size:24px;flex:none}
+.egrip{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;cursor:grab;touch-action:none;color:var(--ov);-webkit-user-select:none;user-select:none}
+.egrip:active{cursor:grabbing}
+#ets{font-size:.9rem;font-weight:500;color:var(--os);flex:none}
+.eif{position:absolute;right:-6px;top:0}
+.ebar .eic{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--os)}
+.ebar .eic:disabled{opacity:.35;cursor:default}
+.ebar .eif{background:none}
+.eht{font-size:.82rem;color:var(--ov);line-height:1.35}
+.ebar.nohint .eht{display:none}
+.esr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px}
+.ebar .sg button{min-height:40px;padding:0 12px;font-size:.85rem}
+.ebar .sg button:first-of-type{border-radius:20px 12px 12px 20px}
+.ebar .sg button:last-of-type{border-radius:12px 20px 20px 12px}
+.eac{display:flex;align-items:center;gap:8px}
+.eac .bgp2{margin-left:auto}
+.editing [data-id].sel{outline:2px solid var(--p);outline-offset:-2px}
+.editing .wrap{padding-bottom:260px}
 .err{padding:40px;text-align:center;color:var(--ov)}
 @media(max-width:760px){.temp{font-size:4.4rem}header{flex-wrap:wrap}.bar,.ct{flex-basis:100%}header .ib{flex:1;border-radius:9999px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -373,14 +414,19 @@ input.rg::-moz-range-track{background:transparent}
 <main id="main" class="grid"><div class="card s2 err">Завантаження…</div></main>
 </div>
 
-<div class="ebar" id="eb" role="status"><span>Утримуйте й перетягуйте плитку, щоб перемістити. Потягніть кут, щоб змінити розмір. Око показує або ховає плитку.</span><div class="bgp2"><button id="er">Скинути</button><button id="ed2">Готово</button></div></div>
+<div class="ebar" id="eb" role="toolbar" aria-label="Редагування плиток">
+  <div class="egrip" id="egr" title="Потягніть, щоб перемістити панель. Подвійний дотик повертає її на місце."><span class="mi">drag_handle</span><span id="ets">Оберіть плитку</span><button class="eic eif" id="ein" aria-label="Підказка"><span class="mi">info</span></button></div>
+  <div class="xp" id="esx"><div class="xi"><div class="esr"><div class="sg" id="ezs" role="group" aria-label="Розмір плитки"><button data-s="1x1" title="Мала 1×1">1×1</button><button data-s="2x1" title="Широка 2×1">2×1</button><button data-s="1x2" title="Висока 1×2">1×2</button><button data-s="2x2" title="Велика 2×2">2×2</button></div><button class="eic" id="ehd" aria-label="Показати або приховати"><span class="mi">visibility</span></button></div></div></div>
+  <div class="eht">Торкніться плитки, щоб обрати її: тоді можна змінити розмір чи видимість. Утримуйте й перетягуйте, щоб перемістити, потягніть кут, щоб змінити розмір. Панель теж можна пересувати за верхній край (подвійний дотик повертає на місце).</div>
+  <div class="eac"><button class="eic" id="eun" aria-label="Скасувати" title="Скасувати"><span class="mi">undo</span></button><button class="eic" id="ere" aria-label="Повторити" title="Повторити"><span class="mi">redo</span></button><button class="eic" id="esa" aria-label="Показати всі приховані" title="Показати всі приховані"><span class="mi">select_all</span></button><div class="bgp2"><button id="er">Скинути</button><button id="ed2">Готово</button></div></div>
+</div>
 <div class="shw" id="sh" hidden role="dialog" aria-modal="true" aria-label="Налаштування"><div class="sheet" id="shb"></div></div>
 <script>
 const $=s=>document.querySelector(s);
 const ls=(k,f)=>{try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const st={chosen:ls('city',null)!=null,srch:false,rgb:ls('rgb',null),u:ls('u','c'),pu:ls('pu','mm'),pr:ls('pr','mm'),wu:ls('wu','ms'),aq:null,t:0,off:0,mode:ls('mode','auto'),hue:ls('hue',null),city:ls('city',{name:'Київ',lat:50.45,lon:30.52}),saved:ls('saved',[]),d:null};
-const DEF=['hourly','daily','feels','wind','sun','uv','hum','pres','vis','rain','aqi','hist'];
+const DEF=['hourly','daily','feels','wind','sun','uv','hum','pres','vis','rain','aqi','radar','hist'];
 const cfg=Object.assign({anim:1,int:2,compact:0,quick:0,order:DEF.slice(),hidden:[]},ls('cfg',{}));
 cfg.order=cfg.order.filter(i=>DEF.includes(i)).concat(DEF.filter(i=>!cfg.order.includes(i)));
 const save=()=>sv('cfg',cfg);
@@ -425,6 +471,7 @@ function theme(){
   document.documentElement.style.colorScheme=dark?'dark':'light';
   
   document.querySelector('meta[name=theme-color]').content=t.b;
+  if(typeof radarTheme=='function')radarTheme();
   return dark;
 }
 
@@ -603,8 +650,8 @@ function render(){
    +'<div class="tip"><span class="mi">auto_awesome</span><span>'+tip+'</span></div></section>'
   +'<section class="card s2 fade" id="hc" data-id="hourly" tabindex="0"><div class="ttl"><span class="mi">schedule</span>Погодинний прогноз<span class="mi chev">expand_more</span></div><div class="hs"><div class="hrow">'+cols+'</div>'+chart+'<div class="hrow">'+times+'</div></div><div class="hint">Натисніть, щоб побачити більше годин</div><div class="xp" id="hmore"><div class="xi"><div class="hg">'+more+'</div></div></div></section>'
   +'<section class="card fade s2" data-id="daily"><div class="ttl"><span class="mi">calendar_month</span>Прогноз на 10 днів</div>'+days.slice(0,3).join('')+'<div class="xp" id="more"><div class="xi">'+days.slice(3).join('')+'</div></div><button class="more" id="mb"><span>Показати більше</span><span class="mi">expand_more</span></button></section>'
-  +'<section class="dg fade">'+tiles+aqCard()+'</section>'+histCard()+'<div class="upd s2">'+(st.off?'Офлайн-дані • ':'')+(Date.now()-(st.t||Date.now())>18e5?'Застарілі дані • ':'')+'Оновлено о '+new Date(st.t||Date.now()).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+' • Дані: Open-Meteo</div>';
-  $('#main').innerHTML=html;layout();bgSet(cu.weather_code,cu.is_day);
+  +'<section class="dg fade">'+tiles+aqCard()+'</section>'+radarCard()+histCard()+'<div class="upd s2">'+(st.off?'Офлайн-дані • ':'')+(Date.now()-(st.t||Date.now())>18e5?'Застарілі дані • ':'')+'Оновлено о '+new Date(st.t||Date.now()).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+' • Дані: Open-Meteo</div>';
+  $('#main').innerHTML=html;layout();bgSet(cu.weather_code,cu.is_day);radarReset();
   $('#mb').onclick=()=>{const o=$('#more').classList.toggle('o');$('#mb span').textContent=o?'Згорнути':'Показати більше';$('#mb').classList.toggle('open',o)};
   const hc=$('#hc');
   hc.onclick=e=>{if(!e.target.closest('#hmore')&&!document.body.classList.contains('editing'))hc.classList.toggle('open')};
@@ -673,7 +720,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.t&&Dat
 theme();
 (()=>{const m=decodeURIComponent(location.hash.slice(1)).split(',');if(m.length>=3&&!isNaN(m[0])&&!isNaN(m[1])){st.city={lat:+m[0],lon:+m[1],name:m.slice(2).join(',')};st.chosen=true;sv('city',st.city)}})();
 /* ---------- Порядок і видимість карток ---------- */
-const NM={hourly:'Погодинний прогноз',daily:'Прогноз на 10 днів',feels:'Відчувається як',wind:'Вітер',sun:'Схід і захід',uv:'УФ-індекс',hum:'Вологість',pres:'Тиск',vis:'Видимість',rain:'Опади',aqi:'Якість повітря',hist:'Історія температур'};
+const NM={hourly:'Погодинний прогноз',daily:'Прогноз на 10 днів',feels:'Відчувається як',wind:'Вітер',sun:'Схід і захід',uv:'УФ-індекс',hum:'Вологість',pres:'Тиск',vis:'Видимість',rain:'Опади',aqi:'Якість повітря',radar:'Радар опадів',hist:'Історія температур'};
 const TI={air:'wind',wb_twilight:'sun',wb_sunny:'uv',water_drop:'hum',speed:'pres',visibility:'vis',rainy:'rain'};
 function layout(){
   const g=$('#main');
@@ -858,10 +905,13 @@ const edit=on=>{
   if(on&&cfg.quick){cfg.quick=0;save();layout()}
   if(on){document.body.classList.add('noup');if(typeof getSelection=='function'){const q=getSelection();if(q)q.removeAllRanges()}}
   document.body.classList.toggle('editing',on);if(!on)dgEnd();flip(layout);
+  if(on){HS.u=[];HS.r=[];HS.p=null;$('#eb').classList.toggle('nohint',cfg.eh===0);setTimeout(()=>{const r=$('#eb').getBoundingClientRect();if(r.left<0||r.right>innerWidth||r.top<0||r.bottom>innerHeight){cfg.eb=null;edBarPos()}},500)}
+  else{SEL=null;document.querySelectorAll('#main .sel').forEach(x=>x.classList.remove('sel'))}
+  edBarPos();edUi();
 };
 
 $('#ed2').onclick=()=>edit(false);
-$('#er').onclick=()=>flip(()=>{cfg.sizes={};cfg.order=DEF.slice();cfg.hidden=[];save();layout()});
+$('#er').onclick=()=>{hbegin();flip(()=>{cfg.sizes={};cfg.order=DEF.slice();cfg.hidden=[];save();layout()});hend()};
 addEventListener('keydown',e=>{if(e.key=='Escape')edit(false)});
 document.addEventListener('selectstart',e=>{if(document.body.classList.contains('editing'))e.preventDefault()});
 document.addEventListener('contextmenu',e=>{if(document.body.classList.contains('editing'))e.preventDefault()});
@@ -869,7 +919,7 @@ let rz=null;
 document.addEventListener('pointerdown',e=>{
   const h=e.target.closest&&e.target.closest('.rz');if(!h)return;
   const t=h.closest('.d'),[c0,r0]=sizeOf(t.dataset.id),r=t.getBoundingClientRect(),g=$('#main'),cs=getComputedStyle(g),gap=parseFloat(cs.columnGap)||16,nc=cs.gridTemplateColumns.split(' ').length;
-  rz={t,id:t.dataset.id,x:e.clientX,y:e.clientY,c0,r0,cw:(g.clientWidth-gap*(nc-1))/nc+gap,rh:(r.height+gap)/r0};
+  hbegin();rz={t,id:t.dataset.id,x:e.clientX,y:e.clientY,c0,r0,cw:(g.clientWidth-gap*(nc-1))/nc+gap,rh:(r.height+gap)/r0};
   h.setPointerCapture(e.pointerId);t.classList.add('rzing');e.preventDefault();
 });
 document.addEventListener('pointermove',e=>{
@@ -878,7 +928,7 @@ document.addEventListener('pointermove',e=>{
   if(c+'x'+r==sizeOf(rz.id).join('x'))return;
   flip(()=>{cfg.sizes[rz.id]=c+'x'+r;layout()},rz.t);
 });
-const rzEnd=()=>{if(!rz)return;rz.t.classList.remove('rzing');rz=null;save()};
+const rzEnd=()=>{if(!rz)return;rz.t.classList.remove('rzing');rz=null;save();hend()};
 document.addEventListener('pointerup',rzEnd);document.addEventListener('pointercancel',rzEnd);
 /* ---------- Переміщення плиток у режимі редагування ---------- */
 let dg=null,pend=null;
@@ -886,20 +936,20 @@ function dgMove(e){
   const w=$('.wrap').getBoundingClientRect(),el=dg.el;
   el.style.transform='translate('+(e.clientX-w.left-dg.gx-el.offsetLeft)+'px,'+(e.clientY-w.top-dg.gy-el.offsetTop)+'px) scale(1.03)';
 }
-function dgEnd(){
-  if(pend){clearTimeout(pend.t);pend=null}
+function dgEnd(e){
+  if(pend){const pe=pend.el;clearTimeout(pend.t);pend=null;if(e&&e.type=='pointerup'&&!dg&&pe)edSelect(pe)}
   if(!dg)return;
   const el=dg.el,tf=el.style.transform;dg=null;
   el.style.transform='';el.classList.remove('drg');
   if(el.animate)el.animate([{transform:tf},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,0,0,1)'});
-  save();
+  save();hend();
 }
 document.addEventListener('pointerdown',e=>{
   if(!document.body.classList.contains('editing')||rz||dg)return;
   const el=e.target.closest&&e.target.closest('#main [data-id]');
   if(!el||e.target.closest('.rz,button'))return;
-  const r=el.getBoundingClientRect(),go=ev=>{dg={el,id:el.dataset.id,gx:e.clientX-r.left,gy:e.clientY-r.top,lk:0};el.classList.add('drg');dgMove(ev||e)};
-  pend={x:e.clientX,y:e.clientY,go,t:e.pointerType=='mouse'?0:setTimeout(()=>{if(pend){const p=pend;pend=null;p.go()}},320)};
+  const r=el.getBoundingClientRect(),go=ev=>{hbegin();dg={el,id:el.dataset.id,gx:e.clientX-r.left,gy:e.clientY-r.top,lk:0};el.classList.add('drg');dgMove(ev||e)};
+  pend={el,x:e.clientX,y:e.clientY,go,t:e.pointerType=='mouse'?0:setTimeout(()=>{if(pend){const p=pend;pend=null;p.go()}},320)};
 });
 document.addEventListener('pointermove',e=>{
   if(pend&&!dg){
@@ -924,7 +974,7 @@ document.addEventListener('touchmove',e=>{if(dg)e.preventDefault()},{passive:fal
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('.ve');if(!b)return;
   const i=b.closest('[data-id]').dataset.id,k=cfg.hidden.indexOf(i);
-  k<0?cfg.hidden.push(i):cfg.hidden.splice(k,1);save();layout();
+  hbegin();k<0?cfg.hidden.push(i):cfg.hidden.splice(k,1);save();layout();hend();
 });
 const PAL=[null,0,25,45,95,150,185,215,255,285,325];
 const WH={h:0,s:0,v:.31};
@@ -993,6 +1043,168 @@ SB.addEventListener('input',e=>{
   else if(t.dataset&&t.dataset.c!==undefined){const a=(st.rgb||[80,80,80]).slice();a[+t.dataset.c]=t.value===''?0:+t.value;setRgb(a,t)}
   else if(t.id=='chx'){const m=/^#?([0-9a-f]{6})$/i.exec(t.value.trim());if(m){const n=parseInt(m[1],16);setRgb([n>>16,(n>>8)&255,n&255],t)}}
 });
+/* ---------- Радар опадів: Leaflet + RainViewer ---------- */
+const RD={map:null,lay:null,ls:[],fr:null,ft:0,host:'',cur:0,play:false,t:0,lp:null,err:0};
+function radarCard(){
+  return '<section class="card s2 fade" id="rc" data-id="radar" tabindex="0"><div class="ttl"><span class="mi">radar</span>Радар опадів<span class="mi chev">expand_more</span></div>'
+    +'<div class="hint">Натисніть, щоб відкрити карту опадів за останні 2 години</div>'
+    +'<div class="xp"><div class="xi"><div class="rmw" id="rmw"><div class="rmap" id="rmap"></div>'
+    +'<button class="rfs" id="rfs" aria-label="На весь екран"><span class="mi">fullscreen</span></button><div class="rmsg" id="rmsg"></div>'
+    +'<div class="rctl"><button class="rpl" id="rpl" aria-label="Відтворити"><span class="mi">play_arrow</span></button><input type="range" class="rg" id="rsl" min="0" max="0" value="0" aria-label="Час кадру радара"><span id="rtm">—</span></div>'
+    +'</div></div></div></section>';
+}
+function radarTheme(){const m=$('#rmap');if(m)m.classList.toggle('dk',isDark())}
+function radarReset(){
+  clearInterval(RD.t);RD.play=false;RD.lay=null;RD.ls=[];RD.err=0;
+  if(RD.map){try{RD.map.remove()}catch(e){}}
+  RD.map=null;
+}
+function loadLeaflet(){
+  if(window.L)return Promise.resolve();
+  return RD.lp||(RD.lp=new Promise((ok,no)=>{
+    const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+    const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+    s.onload=ok;s.onerror=()=>{RD.lp=null;no(new Error('leaflet'))};document.head.appendChild(s);
+  }));
+}
+async function radarFrames(){
+  if(RD.fr&&RD.fr.length&&Date.now()-RD.ft<3e5)return RD.fr;
+  const r=await fetch('https://api.rainviewer.com/public/weather-maps.json');
+  if(!r.ok)throw new Error('rv');
+  const j=await r.json();
+  RD.host=j.host||'https://tilecache.rainviewer.com';RD.fr=(j.radar&&j.radar.past)||[];RD.ft=Date.now();
+  return RD.fr;
+}
+function radarBuild(){
+  const c=st.city,coarse=matchMedia('(pointer:coarse)').matches;
+  const m=L.map('rmap',{center:[c.lat,c.lon],zoom:7,minZoom:3,maxZoom:10,dragging:!coarse,touchZoom:!coarse,doubleClickZoom:!coarse,scrollWheelZoom:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+  m.createPane('radar').style.zIndex=350;
+  m.attributionControl.addAttribution('Weather data by <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>');
+  L.circleMarker([c.lat,c.lon],{radius:7,color:'#fff',weight:2,fillColor:'#ff5252',fillOpacity:1,interactive:false}).addTo(m);
+  RD.map=m;radarTheme();
+}
+async function radarOpen(){
+  const msg=$('#rmsg');if(!msg)return;
+  msg.textContent='Завантаження радара…';
+  try{
+    if(!navigator.onLine)throw new Error('offline');
+    await loadLeaflet();
+    const fr=await radarFrames();
+    if(!fr.length)throw new Error('empty');
+    if(!$('#rmap'))return;
+    if(RD.map&&RD.map.getContainer()!==$('#rmap'))radarReset();
+    if(!RD.map)radarBuild();
+    RD.err=0;$('#rsl').max=fr.length-1;
+    radarShow(fr.length-1);
+    msg.textContent='';
+    setTimeout(()=>RD.map&&RD.map.invalidateSize(),500);
+  }catch(e){
+    msg.textContent=navigator.onLine?'Радар тимчасово недоступний. Спробуйте пізніше.':'Радар недоступний без інтернету.';
+  }
+}
+function radarShow(i){
+  if(!RD.map||!RD.fr||!RD.fr[i])return;
+  RD.cur=i;
+  const f=RD.fr[i],l=L.tileLayer(RD.host+f.path+'/512/{z}/{x}/{y}/2/1_1.png',{tileSize:512,zoomOffset:-1,maxNativeZoom:8,opacity:0,pane:'radar',keepBuffer:1});
+  RD.lay=l;RD.ls.push(l);l.addTo(RD.map);
+  const done=()=>{
+    if(RD.lay!==l)return;
+    l.setOpacity(.75);
+    RD.ls.filter(x=>x!==l).forEach(x=>RD.map&&RD.map.removeLayer(x));RD.ls=[l];
+  };
+  l.once('load',done);
+  l.on('tileerror',()=>{if(++RD.err==4)$('#rmsg').textContent='Радар перевантажено або недоступний. Спробуйте за хвилину.'});
+  setTimeout(()=>{if(RD.lay===l&&l.options.opacity===0)done()},4500);
+  const mn=Math.round((Date.now()-f.time*1000)/6e4);
+  $('#rsl').value=i;
+  $('#rtm').textContent=new Date(f.time*1000).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+(mn>=1?' · '+mn+' хв тому':'');
+}
+function radarPlay(on){
+  clearInterval(RD.t);RD.play=on;
+  const ic=$('#rpl .mi');if(ic)ic.textContent=on?'pause':'play_arrow';
+  if(on)RD.t=setInterval(()=>{if(!document.hidden&&RD.map&&RD.fr)radarShow((RD.cur+1)%RD.fr.length)},1000);
+}
+function radarFull(on){
+  const w=$('#rmw');if(!w)return;
+  w.classList.toggle('full',on);document.documentElement.classList.toggle('lock',on);
+  $('#rfs .mi').textContent=on?'fullscreen_exit':'fullscreen';
+  const m=RD.map;if(!m)return;
+  const act=on||!matchMedia('(pointer:coarse)').matches;
+  ['dragging','touchZoom','doubleClickZoom'].forEach(k=>m[k][act?'enable':'disable']());
+  m.scrollWheelZoom[on?'enable':'disable']();
+  setTimeout(()=>m.invalidateSize(),50);
+}
+$('#main').addEventListener('click',e=>{
+  const t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#rpl')){radarPlay(!RD.play);return}
+  if(t.closest('#rfs')){radarFull(!$('#rmw').classList.contains('full'));return}
+  const c=t.closest('#rc');
+  if(c&&!document.body.classList.contains('editing')&&t.closest('.ttl,.hint')){
+    const o=c.classList.toggle('open');
+    if(o)radarOpen();else radarPlay(false);
+  }
+});
+$('#main').addEventListener('input',e=>{if(e.target.id=='rsl'){radarPlay(false);radarShow(+e.target.value)}});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#rmw')&&$('#rmw').classList.contains('full'))radarFull(false)});
+
+/* ---------- Панель редагування: вибір плитки, розміри, історія, переміщення ---------- */
+const HS={u:[],r:[],p:null};
+let SEL=null;
+const snap=()=>JSON.stringify({o:cfg.order,s:cfg.sizes,h:cfg.hidden});
+function hbegin(){HS.p=snap()}
+function hend(){
+  if(HS.p!=null&&HS.p!==snap()){HS.u.push(HS.p);if(HS.u.length>50)HS.u.shift();HS.r=[]}
+  HS.p=null;edUi();
+}
+function hrestore(s){const o=JSON.parse(s);flip(()=>{cfg.order=o.o;cfg.sizes=o.s;cfg.hidden=o.h;save();layout()},SEL)}
+function edSelect(el){
+  document.querySelectorAll('#main .sel').forEach(x=>x.classList.remove('sel'));
+  SEL=el&&el!==SEL?el:null;
+  if(SEL)SEL.classList.add('sel');
+  edUi();
+}
+function edUi(){
+  if(SEL&&!SEL.isConnected)SEL=null;
+  const el=SEL,id=el&&el.dataset.id,tile=!!el&&el.classList.contains('d');
+  $('#ets').textContent=el?(NM[id]||'Плитка'):'Оберіть плитку';
+  $('#esx').classList.toggle('o',!!el);
+  $('#ezs').style.display=tile?'':'none';
+  if(tile){const sz=sizeOf(id).join('x');$('#ezs').querySelectorAll('button').forEach(b=>{const on=b.dataset.s==sz;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+  if(el){const hid=cfg.hidden.includes(id);$('#ehd .mi').textContent=hid?'visibility_off':'visibility';$('#ehd').setAttribute('aria-pressed',hid)}
+  $('#eun').disabled=!HS.u.length;$('#ere').disabled=!HS.r.length;$('#esa').disabled=!cfg.hidden.length;
+}
+function edBarPos(){const o=cfg.eb||{x:0,y:0},b=$('#eb');b.style.setProperty('--ex',o.x+'px');b.style.setProperty('--ey',o.y+'px')}
+$('#ezs').addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('button');if(!b||!SEL)return;
+  const id=SEL.dataset.id;hbegin();flip(()=>{cfg.sizes[id]=b.dataset.s;layout()},SEL);save();hend();
+});
+$('#ehd').onclick=()=>{
+  if(!SEL)return;
+  const i=SEL.dataset.id,k=cfg.hidden.indexOf(i);
+  hbegin();k<0?cfg.hidden.push(i):cfg.hidden.splice(k,1);save();layout();hend();
+};
+$('#esa').onclick=()=>{if(!cfg.hidden.length)return;hbegin();flip(()=>{cfg.hidden=[];save();layout()});hend()};
+$('#eun').onclick=()=>{if(!HS.u.length)return;HS.r.push(snap());hrestore(HS.u.pop());edUi()};
+$('#ere').onclick=()=>{if(!HS.r.length)return;HS.u.push(snap());hrestore(HS.r.pop());edUi()};
+$('#ein').onclick=()=>{const b=$('#eb');b.classList.toggle('nohint');cfg.eh=b.classList.contains('nohint')?0:1;save()};
+let bd=null;
+$('#egr').addEventListener('pointerdown',e=>{
+  if(e.target.closest&&e.target.closest('button'))return;
+  const o=cfg.eb||{x:0,y:0};
+  bd={x:e.clientX,y:e.clientY,ox:o.x,oy:o.y,r:$('#eb').getBoundingClientRect()};
+  $('#eb').classList.add('mv');try{$('#egr').setPointerCapture(e.pointerId)}catch(x){}
+  e.preventDefault();
+});
+$('#egr').addEventListener('pointermove',e=>{
+  if(!bd)return;
+  const dx=Math.max(8-bd.r.left,Math.min(innerWidth-8-bd.r.right,e.clientX-bd.x)),dy=Math.max(8-bd.r.top,Math.min(innerHeight-8-bd.r.bottom,e.clientY-bd.y));
+  cfg.eb={x:bd.ox+dx,y:bd.oy+dy};edBarPos();
+});
+const bEnd=()=>{if(!bd)return;bd=null;$('#eb').classList.remove('mv');save()};
+$('#egr').addEventListener('pointerup',bEnd);$('#egr').addEventListener('pointercancel',bEnd);
+$('#egr').addEventListener('dblclick',()=>{cfg.eb=null;save();edBarPos()});
+
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
 ui();
 load(st.city);
